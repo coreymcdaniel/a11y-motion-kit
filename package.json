@@ -1,0 +1,47 @@
+{
+  "name": "a11y-motion-kit",
+  "version": "1.0.0",
+  "description": "Tiny, zero-dependency CSS and JavaScript for entrance, glow, and scroll-reveal animations that respect prefers-reduced-motion and keep keyboard focus rings crisp.",
+  "license": "MIT",
+  "author": "Corey McDaniel (https://coreymcdaniel.com)",
+  "homepage": "https://coreymcd37.github.io/a11y-motion-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coreymcd37/a11y-motion-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/coreymcd37/a11y-motion-kit/issues"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "css-animations",
+    "prefers-reduced-motion",
+    "scroll-reveal",
+    "vanilla-js"
+  ],
+  "type": "module",
+  "main": "./src/a11y-motion-kit.js",
+  "style": "./src/a11y-motion-kit.css",
+  "exports": {
+    ".": "./src/a11y-motion-kit.js",
+    "./global": "./src/a11y-motion-kit.global.js",
+    "./css": "./src/a11y-motion-kit.css",
+    "./a11y-motion-kit.css": "./src/a11y-motion-kit.css"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "size": "node scripts/size.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

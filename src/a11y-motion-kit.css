@@ -1,0 +1,247 @@
+/*!
+ * a11y-motion-kit v1.0.0
+ * Tiny, accessible entrance, glow, and scroll-reveal animations.
+ * Copyright (c) 2026 Corey McDaniel — MIT License
+ * https://github.com/coreymcd37/a11y-motion-kit
+ */
+
+/* ----------------------------------------------------------------
+ * Tokens
+ * ---------------------------------------------------------------- */
+:root {
+  --amk-duration: 600ms;
+  --amk-duration-fast: 180ms;
+  --amk-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --amk-distance: 24px;
+  --amk-scale: 0.94;
+  --amk-stagger: 90ms;
+  --amk-delay: 0ms;
+
+  /* Glow */
+  --amk-glow-color: #c084fc;
+  --amk-glow-color-alt: #22d3ee;
+  --amk-glow-size: 28px;
+  --amk-lift: 4px;
+
+  /* Focus ring (kept crisp in every motion mode) */
+  --amk-focus-color: #a5f3fc;
+  --amk-focus-width: 3px;
+  --amk-focus-offset: 3px;
+  --amk-focus-gap-color: #05040c;
+}
+
+/* ----------------------------------------------------------------
+ * Entrance keyframes (always end fully visible, in place)
+ * ---------------------------------------------------------------- */
+@keyframes amk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes amk-fade-up {
+  from { opacity: 0; transform: translate3d(0, var(--amk-distance), 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes amk-scale-in {
+  from { opacity: 0; transform: scale(var(--amk-scale)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes amk-slide-start {
+  from { opacity: 0; transform: translate3d(calc(var(--amk-distance) * -1 * var(--amk-dir, 1)), 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes amk-slide-end {
+  from { opacity: 0; transform: translate3d(calc(var(--amk-distance) * var(--amk-dir, 1)), 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+[dir="rtl"] {
+  --amk-dir: -1;
+}
+
+/* ----------------------------------------------------------------
+ * Load-time entrances: <div class="amk-enter amk-fade-up">
+ * Elements are visible by default; the animation only plays when
+ * motion is allowed.
+ * ---------------------------------------------------------------- */
+.amk-enter {
+  animation-duration: var(--amk-duration);
+  animation-timing-function: var(--amk-easing);
+  animation-delay: calc(var(--amk-delay) + var(--amk-i, 0) * var(--amk-stagger));
+  animation-fill-mode: both;
+}
+
+.amk-fade-in { animation-name: amk-fade-in; }
+.amk-fade-up { animation-name: amk-fade-up; }
+.amk-scale-in { animation-name: amk-scale-in; }
+.amk-slide-start { animation-name: amk-slide-start; }
+.amk-slide-end { animation-name: amk-slide-end; }
+
+/* Stagger children without JavaScript: set --amk-i on each child,
+   or use the helper that assigns it automatically. */
+.amk-stagger > :nth-child(1) { --amk-i: 0; }
+.amk-stagger > :nth-child(2) { --amk-i: 1; }
+.amk-stagger > :nth-child(3) { --amk-i: 2; }
+.amk-stagger > :nth-child(4) { --amk-i: 3; }
+.amk-stagger > :nth-child(5) { --amk-i: 4; }
+.amk-stagger > :nth-child(6) { --amk-i: 5; }
+.amk-stagger > :nth-child(7) { --amk-i: 6; }
+.amk-stagger > :nth-child(8) { --amk-i: 7; }
+.amk-stagger > :nth-child(9) { --amk-i: 8; }
+.amk-stagger > :nth-child(10) { --amk-i: 9; }
+.amk-stagger > :nth-child(11) { --amk-i: 10; }
+.amk-stagger > :nth-child(12) { --amk-i: 11; }
+
+/* ----------------------------------------------------------------
+ * Scroll reveals: <div data-amk="fade-up">
+ * Content is only hidden once the helper script has run and added
+ * .amk-ready to <html>. Without JavaScript, or in browsers without
+ * IntersectionObserver, everything stays visible.
+ * ---------------------------------------------------------------- */
+.amk-ready [data-amk]:not(.amk-in) {
+  opacity: 0;
+}
+
+.amk-ready [data-amk].amk-in {
+  animation-duration: var(--amk-duration);
+  animation-timing-function: var(--amk-easing);
+  animation-delay: calc(var(--amk-delay) + var(--amk-i, 0) * var(--amk-stagger));
+  animation-fill-mode: both;
+}
+
+.amk-ready [data-amk="fade-in"].amk-in { animation-name: amk-fade-in; }
+.amk-ready [data-amk="fade-up"].amk-in,
+.amk-ready [data-amk=""].amk-in,
+.amk-ready [data-amk="reveal"].amk-in { animation-name: amk-fade-up; }
+.amk-ready [data-amk="scale-in"].amk-in { animation-name: amk-scale-in; }
+.amk-ready [data-amk="slide-start"].amk-in { animation-name: amk-slide-start; }
+.amk-ready [data-amk="slide-end"].amk-in { animation-name: amk-slide-end; }
+
+/* ----------------------------------------------------------------
+ * Hover / elevation and glow presets
+ * ---------------------------------------------------------------- */
+.amk-lift {
+  transition:
+    transform var(--amk-duration-fast) var(--amk-easing),
+    box-shadow var(--amk-duration-fast) var(--amk-easing),
+    border-color var(--amk-duration-fast) var(--amk-easing);
+}
+
+.amk-lift:hover {
+  transform: translate3d(0, calc(var(--amk-lift) * -1), 0);
+}
+
+.amk-glow {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--amk-glow-color) 45%, transparent),
+    0 0 var(--amk-glow-size) color-mix(in srgb, var(--amk-glow-color) 35%, transparent);
+}
+
+.amk-glow-hover {
+  transition:
+    transform var(--amk-duration-fast) var(--amk-easing),
+    box-shadow var(--amk-duration-fast) ease-out,
+    border-color var(--amk-duration-fast) ease-out;
+}
+
+.amk-glow-hover:hover,
+.amk-glow-hover:focus-within {
+  border-color: color-mix(in srgb, var(--amk-glow-color) 70%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--amk-glow-color) 55%, transparent),
+    0 0 var(--amk-glow-size) color-mix(in srgb, var(--amk-glow-color) 40%, transparent),
+    0 0 calc(var(--amk-glow-size) * 2) color-mix(in srgb, var(--amk-glow-color-alt) 18%, transparent);
+}
+
+.amk-ambient {
+  position: relative;
+  isolation: isolate;
+}
+
+.amk-ambient::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    color-mix(in srgb, var(--amk-glow-color) 28%, transparent),
+    color-mix(in srgb, var(--amk-glow-color-alt) 10%, transparent) 45%,
+    transparent 75%
+  );
+  filter: blur(18px);
+  opacity: 0.9;
+}
+
+/* ----------------------------------------------------------------
+ * Focus rings: never animated, never removed, visible in every mode
+ * ---------------------------------------------------------------- */
+.amk-focus:focus-visible,
+[data-amk-focus]:focus-visible {
+  outline: var(--amk-focus-width) solid var(--amk-focus-color);
+  outline-offset: var(--amk-focus-offset);
+  box-shadow: 0 0 0 var(--amk-focus-offset) var(--amk-focus-gap-color);
+}
+
+/* ----------------------------------------------------------------
+ * Reduced motion
+ * 1) System preference, unless the page explicitly opts into full motion
+ * 2) Explicit page/user choice: [data-motion="reduced"]
+ * Elements stay fully visible and in place. Focus rings are untouched.
+ * ---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) .amk-enter,
+  :root:not([data-motion="full"]) .amk-lift,
+  :root:not([data-motion="full"]) .amk-glow-hover,
+  :root:not([data-motion="full"]).amk-ready [data-amk],
+  :root:not([data-motion="full"]).amk-ready [data-amk].amk-in {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  :root:not([data-motion="full"]) .amk-enter,
+  :root:not([data-motion="full"]).amk-ready [data-amk],
+  :root:not([data-motion="full"]).amk-ready [data-amk].amk-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  :root:not([data-motion="full"]) .amk-lift:hover {
+    transform: none !important;
+  }
+}
+
+:root[data-motion="reduced"] .amk-enter,
+:root[data-motion="reduced"] .amk-lift,
+:root[data-motion="reduced"] .amk-glow-hover,
+:root[data-motion="reduced"].amk-ready [data-amk],
+:root[data-motion="reduced"].amk-ready [data-amk].amk-in {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-motion="reduced"] .amk-enter,
+:root[data-motion="reduced"].amk-ready [data-amk],
+:root[data-motion="reduced"].amk-ready [data-amk].amk-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+:root[data-motion="reduced"] .amk-lift:hover {
+  transform: none !important;
+}
+
+/* Printed pages always show every element. */
+@media print {
+  .amk-enter,
+  .amk-ready [data-amk] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

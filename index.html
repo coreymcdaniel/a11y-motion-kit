@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>a11y-motion-kit — accessible motion for the web</title>
+  <meta name="description" content="A tiny, zero-dependency CSS and JavaScript kit for entrance, glow, and scroll-reveal animations that respect prefers-reduced-motion and keep keyboard focus rings crisp.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05040c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c084fc'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2305040c'/%3E%3Cpath d='M22 9.5a8 8 0 1 0 0 13' fill='none' stroke='url(%23g)' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/a11y-motion-kit.css">
+  <link rel="stylesheet" href="demo/demo.css">
+  <script src="src/a11y-motion-kit.global.js" defer></script>
+  <script src="demo/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link amk-focus" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand amk-focus" href="#top" aria-label="a11y-motion-kit home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>a11y-motion-kit</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="amk-focus" href="#controls">Controls</a></li>
+          <li><a class="amk-focus" href="#presets">Presets</a></li>
+          <li><a class="amk-focus" href="#scroll">Scroll reveal</a></li>
+          <li><a class="amk-focus" href="#focus">Focus</a></li>
+          <li><a class="amk-focus" href="https://github.com/coreymcd37/a11y-motion-kit">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow amk-enter amk-fade-in">Zero dependencies · CSS + a small helper</p>
+          <h1 id="hero-title" class="amk-enter amk-fade-up">Motion that knows when to stay still.</h1>
+          <p class="lede amk-enter amk-fade-up" style="--amk-i: 1">
+            Entrance, glow, and scroll-reveal animations that follow
+            <code>prefers-reduced-motion</code>, never leave content hidden, and keep keyboard focus rings sharp.
+          </p>
+          <div class="hero-actions amk-enter amk-fade-up" style="--amk-i: 2">
+            <a class="btn btn-primary amk-focus" href="#controls">Try the controls</a>
+            <a class="btn btn-ghost amk-focus" href="#install">Install</a>
+          </div>
+        </div>
+        <div class="hero-card amk-ambient amk-enter amk-scale-in" aria-hidden="true">
+          <div class="hero-card-inner">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <pre><code>&lt;article data-amk="fade-up"&gt;
+  Always readable.
+&lt;/article&gt;</code></pre>
+            <p class="hero-card-note">Hidden only after JavaScript confirms it can reveal again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="controls" aria-labelledby="controls-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Try it live</p>
+          <h2 id="controls-title">Motion controls</h2>
+          <p>Switch modes and watch every preset on this page adapt immediately. Your choice stays on this page only.</p>
+        </div>
+
+        <div class="panel controls-panel">
+          <fieldset class="motion-fieldset">
+            <legend>Motion preference</legend>
+            <div class="segmented" role="radiogroup" aria-label="Motion preference">
+              <label class="segment">
+                <input class="amk-focus" type="radio" name="motion" value="system" checked>
+                <span>System</span>
+              </label>
+              <label class="segment">
+                <input class="amk-focus" type="radio" name="motion" value="full">
+                <span>Full motion</span>
+              </label>
+              <label class="segment">
+                <input class="amk-focus" type="radio" name="motion" value="reduced">
+                <span>Reduced motion</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="control-row">
+            <button class="btn btn-primary amk-focus" type="button" id="replay">Replay animations</button>
+            <p class="status" id="motion-status" role="status">Motion: checking…</p>
+          </div>
+
+          <div class="sliders">
+            <div class="slider">
+              <label for="duration">Duration <output id="duration-out" for="duration">600 ms</output></label>
+              <input class="amk-focus" id="duration" type="range" min="150" max="1600" step="50" value="600">
+            </div>
+            <div class="slider">
+              <label for="stagger">Stagger <output id="stagger-out" for="stagger">90 ms</output></label>
+              <input class="amk-focus" id="stagger" type="range" min="0" max="400" step="10" value="90">
+            </div>
+            <div class="slider">
+              <label for="distance">Distance <output id="distance-out" for="distance">24 px</output></label>
+              <input class="amk-focus" id="distance" type="range" min="0" max="80" step="2" value="24">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="presets" aria-labelledby="presets-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Entrance presets</p>
+          <h2 id="presets-title">Five ways to arrive</h2>
+          <p>Add <code>amk-enter</code> plus a preset class. Copy the snippet and drop it into any page.</p>
+        </div>
+
+        <div class="preset-grid amk-stagger" id="preset-grid">
+          <article class="preset-card amk-lift amk-glow-hover">
+            <div class="stage"><div class="sample amk-enter amk-fade-up" data-sample>fade-up</div></div>
+            <h3>Fade up</h3>
+            <p>Rises gently into place. A good default for headings and cards.</p>
+            <button class="btn btn-small amk-focus copy-btn" type="button" data-copy="fade-up">Copy snippet<span class="visually-hidden"> for fade up</span></button>
+          </article>
+          <article class="preset-card amk-lift amk-glow-hover">
+            <div class="stage"><div class="sample amk-enter amk-fade-in" data-sample>fade-in</div></div>
+            <h3>Fade in</h3>
+            <p>Opacity only. The calmest option, with no movement at all.</p>
+            <button class="btn btn-small amk-focus copy-btn" type="button" data-copy="fade-in">Copy snippet<span class="visually-hidden"> for fade in</span></button>
+          </article>
+          <article class="preset-card amk-lift amk-glow-hover">
+            <div class="stage"><div class="sample amk-enter amk-scale-in" data-sample>scale-in</div></div>
+            <h3>Scale in</h3>
+            <p>Grows slightly from 94% while fading in. Nice for dialogs and badges.</p>
+            <button class="btn btn-small amk-focus copy-btn" type="button" data-copy="scale-in">Copy snippet<span class="visually-hidden"> for scale in</span></button>
+          </article>
+          <article class="preset-card amk-lift amk-glow-hover">
+            <div class="stage"><div class="sample amk-enter amk-slide-start" data-sample>slide-start</div></div>
+            <h3>Slide from start</h3>
+            <p>Slides in from the inline start edge, and flips automatically in right-to-left layouts.</p>
+            <button class="btn btn-small amk-focus copy-btn" type="button" data-copy="slide-start">Copy snippet<span class="visually-hidden"> for slide from start</span></button>
+          </article>
+          <article class="preset-card amk-lift amk-glow-hover">
+            <div class="stage"><div class="sample amk-enter amk-slide-end" data-sample>slide-end</div></div>
+            <h3>Slide from end</h3>
+            <p>Slides in from the inline end edge. Pairs well with slide-start.</p>
+            <button class="btn btn-small amk-focus copy-btn" type="button" data-copy="slide-end">Copy snippet<span class="visually-hidden"> for slide from end</span></button>
+          </article>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section" id="glow" aria-labelledby="glow-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Hover and glow</p>
+          <h2 id="glow-title">Subtle depth, soft neon</h2>
+          <p>Hover or tab to a card. Under reduced motion the lift stops, while the glow and focus ring remain.</p>
+        </div>
+        <div class="glow-grid">
+          <a class="glow-card amk-lift amk-focus" href="#glow">
+            <span class="glow-kicker">amk-lift</span>
+            <strong>Elevation</strong>
+            <span>Lifts 4px on hover.</span>
+          </a>
+          <a class="glow-card amk-glow amk-focus" href="#glow">
+            <span class="glow-kicker">amk-glow</span>
+            <strong>Static glow</strong>
+            <span>A steady violet halo.</span>
+          </a>
+          <a class="glow-card amk-glow-hover amk-focus" href="#glow">
+            <span class="glow-kicker">amk-glow-hover</span>
+            <strong>Glow on hover</strong>
+            <span>Also glows when something inside has focus.</span>
+          </a>
+          <a class="glow-card amk-ambient amk-glow-hover amk-focus" href="#glow">
+            <span class="glow-kicker">amk-ambient</span>
+            <strong>Ambient light</strong>
+            <span>A soft wash behind the card.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scroll" aria-labelledby="scroll-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Scroll reveal</p>
+          <h2 id="scroll-title">Reveal as you scroll</h2>
+          <p>Mark elements with <code>data-amk</code>. The helper reveals them once, with optional stagger groups. Use <em>Replay animations</em> above to see them again.</p>
+        </div>
+        <div class="reveal-grid" data-amk-stagger>
+          <article class="reveal-card" data-amk="fade-up"><span>01</span><h3>fade-up</h3><p>Default reveal.</p></article>
+          <article class="reveal-card" data-amk="fade-in"><span>02</span><h3>fade-in</h3><p>Opacity only.</p></article>
+          <article class="reveal-card" data-amk="scale-in"><span>03</span><h3>scale-in</h3><p>Soft zoom.</p></article>
+          <article class="reveal-card" data-amk="slide-start"><span>04</span><h3>slide-start</h3><p>From the start edge.</p></article>
+          <article class="reveal-card" data-amk="slide-end"><span>05</span><h3>slide-end</h3><p>From the end edge.</p></article>
+          <article class="reveal-card" data-amk="fade-up" data-amk-delay="120"><span>06</span><h3>delay</h3><p><code>data-amk-delay="120"</code></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="focus" aria-labelledby="focus-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Keyboard focus</p>
+          <h2 id="focus-title">Focus rings stay crisp</h2>
+          <p>Press <kbd>Tab</kbd> through this panel. The <code>amk-focus</code> ring is never animated and is never removed by reduced-motion rules, so it stays visible next to glowing cards.</p>
+        </div>
+        <div class="panel focus-panel">
+          <div class="focus-actions">
+            <button class="btn btn-primary amk-focus" type="button">Primary action</button>
+            <button class="btn btn-ghost amk-focus" type="button">Secondary action</button>
+            <a class="text-link amk-focus" href="#install">A text link</a>
+          </div>
+          <div class="focus-cards">
+            <label class="field">
+              <span>Your name</span>
+              <input class="amk-focus" type="text" name="demo-name" autocomplete="off" placeholder="Tab here">
+            </label>
+            <a class="glow-card amk-glow-hover amk-lift amk-focus" href="#focus">
+              <span class="glow-kicker">Card link</span>
+              <strong>Glow + focus</strong>
+              <span>The ring sits outside the glow.</span>
+            </a>
+            <label class="check">
+              <input class="amk-focus" type="checkbox" checked>
+              <span>Checkbox with the same ring</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Quick start</p>
+          <h2 id="install-title">Add it in a minute</h2>
+        </div>
+        <div class="install-grid">
+          <div class="panel">
+            <h3>Script tag</h3>
+            <pre><code>&lt;link rel="stylesheet" href="src/a11y-motion-kit.css"&gt;
+&lt;script src="src/a11y-motion-kit.global.js" defer&gt;&lt;/script&gt;
+
+&lt;h2 class="amk-enter amk-fade-up"&gt;Hello&lt;/h2&gt;
+&lt;article data-amk="fade-up"&gt;Revealed on scroll&lt;/article&gt;</code></pre>
+          </div>
+          <div class="panel">
+            <h3>ES module</h3>
+            <pre><code>import A11yMotionKit from "./src/a11y-motion-kit.js";
+
+A11yMotionKit.setMotionPreference("reduced");</code></pre>
+          </div>
+        </div>
+        <p class="more-docs">Full reference, tokens, and accessibility notes are in the <a class="text-link amk-focus" href="https://github.com/coreymcd37/a11y-motion-kit#readme">README</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>a11y-motion-kit · MIT License · <a class="text-link amk-focus" href="https://coreymcdaniel.com">Corey McDaniel</a></p>
+      <p><a class="text-link amk-focus" href="https://github.com/coreymcd37/a11y-motion-kit">Source on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
