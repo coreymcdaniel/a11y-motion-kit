@@ -4,13 +4,13 @@
   "description": "Tiny, zero-dependency CSS and JavaScript for entrance, glow, and scroll-reveal animations that respect prefers-reduced-motion and keep keyboard focus rings crisp.",
   "license": "MIT",
   "author": "Corey McDaniel (https://coreymcdaniel.com)",
-  "homepage": "https://coreymcd37.github.io/a11y-motion-kit/",
+  "homepage": "https://coreymcdaniel.github.io/a11y-motion-kit/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/coreymcd37/a11y-motion-kit.git"
+    "url": "git+https://github.com/coreymcdaniel/a11y-motion-kit.git"
   },
   "bugs": {
-    "url": "https://github.com/coreymcd37/a11y-motion-kit/issues"
+    "url": "https://github.com/coreymcdaniel/a11y-motion-kit/issues"
   },
   "keywords": [
     "accessibility",

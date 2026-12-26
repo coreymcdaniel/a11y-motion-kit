@@ -2,7 +2,7 @@
 
 Tiny, zero-dependency CSS and JavaScript for entrance, glow, and scroll-reveal animations that respect `prefers-reduced-motion` and keep keyboard focus rings crisp.
 
-**Live demo:** [coreymcd37.github.io/a11y-motion-kit](https://coreymcd37.github.io/a11y-motion-kit/)
+**Live demo:** [coreymcdaniel.github.io/a11y-motion-kit](https://coreymcdaniel.github.io/a11y-motion-kit/)
 
 The demo lets you switch between System, Full motion, and Reduced motion, replay animations, adjust duration, stagger, and distance, and copy a snippet for each preset.
 
@@ -50,8 +50,8 @@ The ES module also starts automatically in the browser. Set `window.AMK_MANUAL =
 After a tagged release, you can load the files from jsDelivr:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/coreymcd37/a11y-motion-kit@main/src/a11y-motion-kit.css">
-<script src="https://cdn.jsdelivr.net/gh/coreymcd37/a11y-motion-kit@main/src/a11y-motion-kit.global.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/coreymcdaniel/a11y-motion-kit@main/src/a11y-motion-kit.css">
+<script src="https://cdn.jsdelivr.net/gh/coreymcdaniel/a11y-motion-kit@main/src/a11y-motion-kit.global.js" defer></script>
 ```
 
 Pin a tag instead of `main` once one exists, so updates do not change your site unexpectedly.

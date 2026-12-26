@@ -4,7 +4,7 @@
    * a11y-motion-kit v1.0.0
    * Scroll-reveal helper with stagger, reduced-motion handling, and cleanup.
    * Copyright (c) 2026 Corey McDaniel — MIT License
-   * https://github.com/coreymcd37/a11y-motion-kit
+   * https://github.com/coreymcdaniel/a11y-motion-kit
    */
 
   const PREFERENCES = ["system", "full", "reduced"];
